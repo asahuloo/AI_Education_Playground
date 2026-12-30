@@ -1,0 +1,696 @@
+.car-topic {
+  padding-top: 30px;
+  padding-bottom: 55px;
+  min-height: calc(100vh - 240px);
+}
+.car-topic h1:focus {
+  outline: none;
+}
+.car-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin: 7px 0 29px;
+}
+.car-page-heading h1 {
+  font-size: clamp(30px, 3.3vw, 45px);
+  margin: 12px 0;
+}
+.car-page-heading p {
+  font-size: 16px;
+  color: var(--muted);
+}
+.car-topic-badge {
+  background: #e1e6d0;
+  border: 1px solid #c7d0b6;
+  border-radius: 30px;
+  padding: 10px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.garage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 23px;
+  align-items: start;
+}
+.car-viewer {
+  border: 1px solid #bcc8b6;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e4e5d7;
+  box-shadow: 0 4px 0 #d5d6c4;
+}
+.car-viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 19px;
+  gap: 12px;
+}
+.car-viewer-toolbar > span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.live-3d {
+  width: 7px;
+  height: 7px;
+  background: #698467;
+  border-radius: 50%;
+}
+.car-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #aebca5;
+  border-radius: 7px;
+  background: #f9f7e9;
+  color: #4a5e43;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.car-toggle[aria-pressed='true'] {
+  background: #3e5d4e;
+  color: #fff9e9;
+}
+.car-canvas {
+  width: 100%;
+  height: 460px;
+  position: relative;
+  isolation: isolate;
+}
+.car-canvas canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.car-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.car-marker {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: #faf8ed;
+  color: #344a3b;
+  border: 2px solid var(--part-color);
+  box-shadow: 0 2px 7px #233e3b28;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  z-index: 2;
+}
+.car-marker:hover,
+.car-marker:focus-visible,
+.car-marker.is-highlighted {
+  background: var(--part-color);
+  color: white;
+  z-index: 4;
+  outline-offset: 4px;
+}
+.marker-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  background: #344b3d;
+  color: #fff9e7;
+  padding: 7px 9px;
+  white-space: nowrap;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.car-marker:hover .marker-tooltip,
+.car-marker:focus-visible .marker-tooltip,
+.car-marker.is-highlighted .marker-tooltip {
+  display: block;
+}
+.car-stage-label {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: #78856c;
+  pointer-events: none;
+}
+.car-viewer-bottom {
+  padding: 15px 17px;
+  background: #eff0e3;
+  border-top: 1px solid #cbd3bf;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.car-viewer-bottom > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #728069;
+  font-size: 12px;
+}
+.car-view-buttons {
+  display: flex;
+  gap: 5px;
+}
+.car-view-buttons button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 7px;
+  background: #faf8ee;
+  border: 1px solid #cbd0bd;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.car-view-buttons button:hover {
+  background: #dce4ce;
+}
+.parts-menu {
+  background: #faf8f0;
+  border: 1px solid #cfcebd;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.parts-menu-title {
+  padding: 20px 18px 16px;
+}
+.parts-menu-title h2 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+.parts-menu-title p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.parts-list {
+  padding: 0 9px 9px;
+}
+.parts-list a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-top: 1px solid #e7e3d7;
+  padding: 12px 10px;
+  border-radius: 7px;
+  transition: background 0.15s;
+}
+.parts-list a:hover,
+.parts-list a.is-highlighted {
+  background: #ebeedd;
+}
+.part-number {
+  background: color-mix(in srgb, var(--part-color) 14%, white);
+  color: var(--part-color);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.parts-list strong {
+  display: block;
+  font-size: 14px;
+}
+.parts-list small {
+  display: block;
+  font-size: 11px;
+  color: #808474;
+  margin-top: 5px;
+  line-height: 1.35;
+}
+.parts-list a > svg {
+  margin-left: auto;
+  color: #87937d;
+}
+.garage-note {
+  display: flex;
+  gap: 17px;
+  padding: 23px 25px;
+  border: 1px dashed #c6c5ac;
+  border-radius: 12px;
+  margin-top: 27px;
+  background: #e8e7d6;
+}
+.garage-note > svg {
+  color: #819068;
+  margin-top: 2px;
+}
+.garage-note h2 {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+.garage-note p {
+  color: #757b67;
+  font-size: 13px;
+  max-width: 900px;
+}
+.car-fallback {
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  background: #e4e5d7;
+  z-index: 5;
+}
+.car-fallback svg {
+  max-height: 250px;
+}
+.car-fallback p {
+  max-width: 340px;
+  font-size: 14px;
+  text-align: center;
+  color: #6c7b62;
+}
+.part-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: center;
+  border-radius: 18px;
+  background: #f5f0df;
+  border: 1px solid #d5d3be;
+  padding: 28px 38px;
+  margin-top: 5px;
+  margin-bottom: 34px;
+}
+.part-hero h1 {
+  font-size: clamp(32px, 4vw, 49px);
+  margin: 14px 0 12px;
+}
+.part-purpose {
+  font-size: 20px;
+  color: var(--part-color);
+  font-weight: 600;
+}
+.part-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+.part-illustration {
+  width: 270px;
+  max-width: 35%;
+  height: 215px;
+}
+.part-lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 40px;
+}
+.part-reading h2 {
+  font-size: 25px;
+  margin-bottom: 16px;
+}
+.part-reading p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #677260;
+}
+.car-analogy {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px 23px;
+  background: #e4e7d6;
+  border-radius: 11px;
+  margin-top: 22px;
+}
+.car-analogy svg {
+  color: #85915a;
+  margin-top: 3px;
+}
+.car-analogy p {
+  font-size: 14px;
+}
+.part-steps {
+  margin-top: 33px;
+}
+.part-steps ol {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+}
+.part-steps li {
+  display: flex;
+  gap: 16px;
+}
+.step-number {
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  background: #dce2cd;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #627355;
+}
+.part-steps h3 {
+  font-size: 18px;
+  margin: 4px 0 9px;
+}
+.part-steps p {
+  font-size: 15px;
+}
+.part-takeaway {
+  display: flex;
+  gap: 14px;
+  background: #374e3f;
+  color: #f6f0db;
+  padding: 23px;
+  border-radius: 12px;
+  margin-top: 30px;
+}
+.part-takeaway p {
+  font-size: 14px;
+  color: #e2e6d3;
+  margin-top: 7px;
+}
+.car-quiz {
+  padding: 24px;
+  background: #faf8ef;
+  border: 1px solid #d1d2bf;
+  border-radius: 15px;
+}
+.car-quiz h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 14px 0 20px;
+}
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+.quiz-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid #d7d8c5;
+  border-radius: 9px;
+  padding: 12px;
+  background: #f0f0e4;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.quiz-options button > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #d7d8c5;
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  background: #faf9f1;
+  font-size: 12px;
+}
+.quiz-options button.chosen {
+  background: #e2e8d4;
+  border-color: #849574;
+}
+.quiz-options button:hover {
+  border-color: #849574;
+}
+.quiz-feedback {
+  padding: 15px;
+  background: #f4e5ca;
+  border-radius: 9px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.quiz-feedback.correct {
+  background: #e1ead5;
+}
+.quiz-feedback p {
+  font-size: 13px;
+  margin-top: 7px;
+}
+.part-related {
+  margin-top: 25px;
+}
+.part-related h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+.part-related a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #d0d2bf;
+  border-radius: 9px;
+  background: #f6f3e6;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.part-related a > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.part-related a > svg {
+  margin-left: auto;
+}
+.all-parts-nav {
+  margin-top: 42px;
+  padding-top: 24px;
+  border-top: 1px solid #d0d1bf;
+}
+.all-parts-nav > span {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+.all-parts-nav > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 19px;
+}
+.all-parts-nav a {
+  font-size: 13px;
+  padding: 9px 14px;
+  background: #e4e7d6;
+  border-radius: 7px;
+  border: 1px solid #cdd2bd;
+}
+.all-parts-nav a[aria-current='page'] {
+  background: #3e5b46;
+  color: #fff8e6;
+}
+.car-topic .empty-state .button {
+  margin-top: 25px;
+}
+@media (max-width: 1100px) {
+  .garage-layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 17px;
+  }
+  .car-canvas {
+    height: 460px;
+  }
+  .car-viewer-toolbar {
+    padding: 15px 12px;
+  }
+  .car-viewer-toolbar > span {
+    font-size: 10px;
+  }
+  .car-toggle {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .part-lesson-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 25px;
+  }
+}
+@media (max-width: 860px) {
+  .garage-layout {
+    grid-template-columns: 1fr;
+  }
+  .car-canvas {
+    height: 440px;
+  }
+  .parts-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+  }
+  .car-topic-badge {
+    display: none;
+  }
+  .part-lesson-layout {
+    grid-template-columns: 1fr;
+  }
+  .part-lesson-layout > aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+  }
+  .part-related {
+    margin-top: 0;
+  }
+}
+@media (max-width: 540px) {
+  .car-topic {
+    padding-top: 24px;
+  }
+  .car-page-heading {
+    margin-top: 0;
+  }
+  .car-page-heading h1 {
+    font-size: 30px;
+  }
+  .car-page-heading p {
+    font-size: 14px;
+  }
+  .car-canvas {
+    height: 340px;
+  }
+  .car-viewer-toolbar > span {
+    letter-spacing: 0.05em;
+    font-size: 10px;
+  }
+  .car-viewer-bottom {
+    justify-content: center;
+    padding: 12px 8px;
+  }
+  .car-viewer-bottom > span {
+    font-size: 11px;
+  }
+  .parts-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .parts-list a {
+    padding: 13px 10px;
+  }
+  .parts-list strong {
+    font-size: 15px;
+  }
+  .parts-list small {
+    font-size: 12px;
+  }
+  .car-marker {
+    width: 29px;
+    height: 29px;
+    font-size: 11px;
+  }
+  .car-stage-label {
+    font-size: 11px;
+  }
+  .garage-note {
+    padding: 20px 17px;
+    gap: 12px;
+  }
+  .garage-note h2 {
+    font-size: 17px;
+  }
+  .garage-note p {
+    font-size: 13px;
+  }
+  .part-hero {
+    padding: 23px;
+    position: relative;
+    overflow: hidden;
+  }
+  .part-hero > div {
+    position: relative;
+    z-index: 1;
+  }
+  .part-hero .part-illustration {
+    position: absolute;
+    right: -35px;
+    bottom: 0;
+    opacity: 0.16;
+    max-width: none;
+    width: 200px;
+  }
+  .part-purpose {
+    font-size: 18px;
+  }
+  .part-hero h1 {
+    font-size: 34px;
+  }
+  .part-location {
+    font-size: 12px;
+    max-width: 220px;
+  }
+  .part-lesson-layout > aside {
+    display: block;
+  }
+  .part-related {
+    margin-top: 28px;
+  }
+  .part-reading h2 {
+    font-size: 23px;
+  }
+  .part-reading p {
+    font-size: 15px;
+  }
+  .car-analogy {
+    padding: 18px 15px;
+    gap: 12px;
+  }
+  .car-analogy p {
+    font-size: 14px;
+  }
+  .car-quiz {
+    padding: 22px;
+  }
+  .part-steps li {
+    gap: 12px;
+  }
+}
+
+.car-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.car-scene-loading {
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  border: 1px solid #bcc8b6;
+  border-radius: 18px;
+  background: #e4e5d7;
+  color: #627355;
+}

@@ -1,6 +1,9 @@
-export type Language = 'zh-TW' | 'en';
-export type SubjectId = 'physics' | 'linear-algebra' | 'geography';
-export type Localized = Record<Language, string>;
+import { subject as physics } from './topics/physics/content';
+import { subject as algebra } from './topics/linear-algebra/content';
+import { subject as geography } from './topics/geography/content';
+import { subject as car } from './topics/car-parts/content';
+export type { Language, Localized, SubjectId } from './types';
+
 export const copy = {
   'zh-TW': {
     brand: '學習遊樂場',
@@ -82,84 +85,4 @@ export const copy = {
     lessonLabel: 'Lesson',
   },
 };
-export const subjects: {
-  id: SubjectId;
-  name: Localized;
-  eyebrow: string;
-  description: Localized;
-  tags: Localized[];
-  lesson: Localized;
-  lessonDescription: Localized;
-  question: Localized;
-  keywords: string;
-}[] = [
-  {
-    id: 'physics',
-    name: { 'zh-TW': '物理', en: 'Physics' },
-    eyebrow: 'PHYSICS',
-    description: {
-      'zh-TW': '推一下、拉一下，發現世界運作的秘密。',
-      en: 'Push, pull, and discover what makes our world move.',
-    },
-    tags: [
-      { 'zh-TW': '力與運動', en: 'Motion' },
-      { 'zh-TW': '拋體運動', en: 'Projectiles' },
-    ],
-    lesson: { 'zh-TW': '拋物線實驗室', en: 'The projectile lab' },
-    lessonDescription: {
-      'zh-TW': '改變發射角度與速度，看看小球會落在哪裡。',
-      en: 'Change the angle and speed. Predict where the ball will land.',
-    },
-    question: {
-      'zh-TW': '速度相同時，哪一個發射角度能讓小球飛得最遠？為什麼？',
-      en: 'At the same speed, which launch angle gives the greatest range? Why?',
-    },
-    keywords: 'gravity projectile velocity angle 重力 速度 角度 拋物線',
-  },
-  {
-    id: 'linear-algebra',
-    name: { 'zh-TW': '線性代數', en: 'Linear algebra' },
-    eyebrow: 'LINEAR ALGEBRA',
-    description: {
-      'zh-TW': '讓向量和矩陣，從紙上跳進你的眼前。',
-      en: 'Watch vectors and matrices jump off the page.',
-    },
-    tags: [
-      { 'zh-TW': '向量', en: 'Vectors' },
-      { 'zh-TW': '線性變換', en: 'Transformations' },
-    ],
-    lesson: { 'zh-TW': '看見線性變換', en: 'See a linear transformation' },
-    lessonDescription: {
-      'zh-TW': '調整矩陣，觀察向量與單位正方形如何變形。',
-      en: 'Adjust a matrix and see how it changes a vector and a unit square.',
-    },
-    question: {
-      'zh-TW': '當行列式變成 0 時，正方形會變成什麼形狀？',
-      en: 'What happens to the square when the determinant becomes zero?',
-    },
-    keywords: 'matrix vector determinant 矩陣 行列式 變形',
-  },
-  {
-    id: 'geography',
-    name: { 'zh-TW': '地理', en: 'Geography' },
-    eyebrow: 'GEOGRAPHY',
-    description: {
-      'zh-TW': '轉動地球，展開一場不必出門的冒險。',
-      en: 'Spin a new perspective on the planet we call home.',
-    },
-    tags: [
-      { 'zh-TW': '經緯度', en: 'Coordinates' },
-      { 'zh-TW': '世界探索', en: 'Our world' },
-    ],
-    lesson: { 'zh-TW': '地球座標探險', en: 'Find your place on Earth' },
-    lessonDescription: {
-      'zh-TW': '移動經緯度，認識半球與世界城市的位置。',
-      en: 'Move across latitudes and longitudes to locate cities and hemispheres.',
-    },
-    question: {
-      'zh-TW': '同一個緯度上的城市，也會有完全相同的氣候嗎？',
-      en: 'Do cities at the same latitude always have the same climate?',
-    },
-    keywords: 'latitude longitude globe earth map 經度 緯度 地球 地圖 半球',
-  },
-];
+export const subjects = [physics, algebra, geography, car];

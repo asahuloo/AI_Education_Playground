@@ -1,51 +1,81 @@
 # Learning Playground 學習遊樂場
 
-讓老師把抽象概念變成能操作、討論的課堂體驗。以 React、TypeScript 與 Vite 製作；使用 Arial、卡其色背景和原創 SVG 插畫，不需要外部照片或字型服務。
+[Open the website](https://asahuloo.github.io/AI_Education_Playground/)
 
-## 開發
+Interactive classroom lessons built with React, TypeScript, Vite, and Three.js. Khaki backgrounds, Arial, original illustrations, and English / Traditional Chinese support. No accounts, backend, external fonts, or downloaded 3D assets.
 
-需要 Node.js 24（或以上）。
+## Development
+
+Use Node.js 24 or later.
 
 ```sh
 npm ci
 npm run dev
-```
-
-```sh
-npm test        # 驗證教材的數學模型
-npm run build  # TypeScript 檢查與正式版建置
+npm test
+npm run build
 npm run preview
+npm run format:check
 ```
 
-## 功能
-
-- 科目首頁、雙語搜尋、科目篩選與搜尋無結果提示。
-- 繁體中文／英文切換；語言偏好儲存在本機瀏覽器。
-- 各科目有獨立頁面，使用 hash 路由，相容 GitHub Pages 與瀏覽器前進／後退。
-- `#/physics`：調整發射角度、速度，播放拋物線運動，顯示射程、高度、時間。
-- `#/linear-algebra`：調整 2×2 矩陣，觀察單位正方形、向量和行列式。
-- `#/geography`：操作經緯網格、辨識半球、定位四座示範城市。
-- 響應式排版、鍵盤焦點、語意標籤與減少動態效果支援。
-
-## 程式結構
+## One topic, one folder
 
 ```text
 src/
-  App.tsx                    # 導覽、首頁與科目頁
-  content.ts                 # 科目資料與雙語文案
-  components/Artwork.tsx     # 可重用的原創 SVG 插畫
-  components/Experiments.tsx # 延遲載入的互動教材與共用滑桿
-  lib/learning.ts            # 獨立的數學模型
-  lib/learning.test.ts       # 模型測試
-  styles.css                # 響應式樣式
+  App.tsx                    # Site navigation, homepage, hash routes
+  content.ts                 # Shared interface text and topic registration
+  types.ts                   # Shared topic and language contracts
+  styles.css                 # Shared layout, controls, responsive styles
+  components/
+    Artwork.tsx              # Hero and topic-art dispatcher
+    Experiments.tsx          # Lazy-loaded experiment dispatcher
+    Slider.tsx               # Shared range control
+  topics/
+    physics/
+      content.ts             # Topic metadata and bilingual lesson copy
+      Artwork.tsx            # Topic illustration
+      Experiment.tsx         # Projectile experiment
+      learning.ts            # Projectile model
+      learning.test.ts
+    linear-algebra/
+      content.ts
+      Artwork.tsx
+      Experiment.tsx         # Matrix transformation experiment
+      learning.ts            # Matrix calculations
+      learning.test.ts
+    geography/
+      content.ts
+      Artwork.tsx
+      Experiment.tsx         # Coordinate grid and city presets
+    car-parts/
+      content.ts
+      Artwork.tsx            # Lightweight homepage illustration
+      CarTopic.tsx           # Explorer, part lessons, knowledge checks
+      CarScene.tsx           # Three.js lifecycle and accessible controls
+      carModel.ts            # Original procedural hatchback geometry
+      parts.ts               # Eight bilingual lessons and hotspot positions
+      PartIllustration.tsx   # Lesson diagrams
+      car.css                # Car-specific responsive styles
+      parts.test.ts
 ```
 
-新增教材時，可擴充 `content.ts` 的資料，並在 `Experiments.tsx` 加入互動元件。此版本每個科目提供一份教材，沒有後端、帳號或追蹤服務。
+Keep topic-specific UI, content, calculations, visuals, styles, and tests inside the topic's folder. Put only reused components and site-wide behavior in shared folders. To add a topic, create its folder, register its metadata in `content.ts`, add its ID to `types.ts`, and connect its artwork and page/experiment in the dispatchers.
 
-## GitHub Pages
+## Topics and routes
 
-`.github/workflows/deploy.yml` 會在推送 `main` 時執行測試、建置及部署。在 GitHub 專案的 **Settings → Pages → Build and deployment** 選擇 **GitHub Actions**。Vite 使用相對資源路徑，可部署至專案子目錄。
+- `#/physics`: launch angle, speed, animated projectile, range and height.
+- `#/linear-algebra`: 2×2 matrix, transformed unit square, vector and determinant.
+- `#/geography`: latitude, longitude, hemispheres and four city presets.
+- `#/car-parts`: rotatable, zoomable 3D hatchback; see-through body, eight numbered hotspots and accessible part links.
+- `#/car-parts/engine` (and `suspension`, `brakes`, `transmission`, `wheels`, `steering`, `battery`, `cooling`): independent lesson pages with diagrams, explanations, process steps, a knowledge check, and related systems.
 
-## 教學模型
+Hash routes support direct links, refresh, and browser back/forward on GitHub Pages. Topic search matches both languages. The language preference is saved locally.
 
-拋物線模型假設地面平坦、起終點同高、不計空氣阻力。線性變換使用標準列主序的 2×2 矩陣。經緯網格是平面示意圖，城市座標取整數，不適合用來量測實際距離。
+The 3D viewer supports drag, pinch/scroll, keyboard-accessible view buttons, and reset. Lesson links remain available when WebGL is unavailable. The car scene is loaded only when opening the garage, renders on changes instead of a continuous loop, and releases GPU resources when leaving it.
+
+## Teaching models
+
+Projectile motion assumes level ground and no air resistance. Matrices use row-major 2×2 coefficients. The geography grid is schematic; city coordinates are rounded to whole degrees. The original Mini-inspired car depicts a simplified gasoline, front-wheel-drive layout; geometry and component placement are educational approximations, not a service model of a particular vehicle.
+
+## Deployment
+
+Pushing `main` triggers `.github/workflows/deploy.yml`: install dependencies, run tests, build, and deploy to GitHub Pages. Pages is configured for GitHub Actions. Vite uses relative asset paths for project subdirectory hosting.

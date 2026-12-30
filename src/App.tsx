@@ -4,6 +4,7 @@ import {
   Atom,
   BookOpen,
   Check,
+  Car,
   ChevronDown,
   Compass,
   Globe2,
@@ -18,8 +19,14 @@ import { copy, subjects, type Language, type SubjectId } from './content';
 import { HeroArt, SubjectArt } from './components/Artwork';
 
 const Experiment = lazy(() => import('./components/Experiments'));
-const icons = { physics: Atom, 'linear-algebra': Shapes, geography: Globe2 };
-const getRoute = () => window.location.hash.replace(/^#\/?/, '').split('/')[0];
+const CarTopic = lazy(() => import('./topics/car-parts/CarTopic'));
+const icons = {
+  physics: Atom,
+  'linear-algebra': Shapes,
+  geography: Globe2,
+  'car-parts': Car,
+};
+const getRoute = () => window.location.hash.replace(/^#\/?/, '');
 function initialLanguage(): Language {
   try {
     return localStorage.getItem('playground-language') === 'en'
@@ -39,7 +46,8 @@ export default function App() {
   const pageHeading = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
   const t = copy[language];
-  const subject = subjects.find((s) => s.id === route);
+  const [topicId, partId] = route.split('/');
+  const subject = subjects.find((s) => s.id === topicId);
 
   useEffect(() => {
     const navigate = () => {
@@ -52,13 +60,14 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.documentElement.lang = language === 'en' ? 'en' : 'zh-Hant';
-    document.title = `${subject ? subject.name[language] + ' | ' : ''}${t.brand} — Learning Playground`;
+    if (topicId !== 'car-parts')
+      document.title = `${subject ? subject.name[language] + ' | ' : ''}${t.brand} — Learning Playground`;
     try {
       localStorage.setItem('playground-language', language);
     } catch {
       /* Storage is optional. */
     }
-  }, [language, subject, t.brand]);
+  }, [language, subject, t.brand, topicId]);
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
@@ -242,7 +251,11 @@ export default function App() {
                       <span className="subject-eyebrow">{s.eyebrow}</span>
                       <SubjectArt subject={s.id} />
                       <span className="lesson-count">
-                        <span />1 {t.count}
+                        <span />
+                        {s.lessonCount ?? 1}{' '}
+                        {language === 'en' && (s.lessonCount ?? 1) > 1
+                          ? 'interactive lessons'
+                          : t.count}
                       </span>
                     </div>
                     <div className="card-content">
@@ -298,6 +311,18 @@ export default function App() {
               </span>
             </section>
           </>
+        ) : subject.id === 'car-parts' ? (
+          <Suspense
+            fallback={
+              <p className="loading page-width" role="status">
+                {language === 'en'
+                  ? 'Opening the garage…'
+                  : '正在開啟汽車工作室…'}
+              </p>
+            }
+          >
+            <CarTopic language={language} partId={partId} />
+          </Suspense>
         ) : (
           <section className={`subject-page page-width ${subject.id}`}>
             <a className="back-link" href="#/">

@@ -1184,3 +1184,30 @@ html[lang='en'] .card-content > p {
     animation: none !important;
   }
 }
+
+.car-parts {
+  --tint: #e8e2cc;
+  --accent: #73855e;
+  --tag: #eeeddf;
+}
+@media (min-width: 1001px) {
+  .subject-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card-content h3 {
+    font-size: 23px;
+  }
+  .card-content > p {
+    min-height: 70px;
+    font-size: 14px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.filter-row {
+  flex-wrap: wrap;
+}
