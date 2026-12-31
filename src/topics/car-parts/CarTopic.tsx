@@ -28,6 +28,7 @@ import PartIllustration from './PartIllustration';
 import './car.css';
 
 const CarScene = lazy(() => import('./CarScene'));
+const EngineLab = lazy(() => import('./engine/EngineLab'));
 
 function KnowledgeCheck({
   part,
@@ -109,6 +110,17 @@ function PartLesson({ part, language }: { part: CarPart; language: Language }) {
         </div>
         <PartIllustration id={part.id} color={part.color} />
       </div>
+      {part.id === 'engine' && (
+        <Suspense
+          fallback={
+            <p role="status">
+              {en ? 'Preparing the engine lab…' : '正在準備引擎實驗室…'}
+            </p>
+          }
+        >
+          <EngineLab language={language} />
+        </Suspense>
+      )}
       <div className="part-lesson-layout">
         <div className="part-reading">
           <section>

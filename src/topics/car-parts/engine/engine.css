@@ -1,0 +1,440 @@
+.engine-lab {
+  margin: 25px 0 44px;
+  border: 1px solid #bfc7b2;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #faf8ed;
+  box-shadow: 0 5px 0 #d8d6c4;
+}
+.engine-lab-header {
+  padding: 28px 30px;
+  background: #334e40;
+  color: #fff7e4;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  justify-content: space-between;
+}
+.engine-lab-header .section-eyebrow {
+  color: #e5c896;
+}
+.engine-lab-header h2 {
+  font-size: clamp(23px, 2.4vw, 31px);
+  margin: 12px 0 8px;
+}
+.engine-lab-header p {
+  max-width: 650px;
+  font-size: 16px;
+  color: #e0e7d7;
+  line-height: 1.65;
+}
+.engine-mode {
+  display: flex;
+  padding: 5px;
+  border: 1px solid #6b7c63;
+  border-radius: 13px;
+  flex-shrink: 0;
+  gap: 5px;
+}
+.engine-mode button {
+  background: transparent;
+  color: #e0e7d7;
+  border-radius: 9px;
+  padding: 14px 17px;
+  font-weight: 700;
+  font-size: 19px;
+}
+.engine-mode small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.engine-mode button[aria-pressed='true'] {
+  background: #f2ddaa;
+  color: #334e40;
+}
+.engine-workbench {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.engine-visual {
+  min-width: 0;
+  padding: 20px 24px;
+  background-color: #eeeddd;
+  background-image: radial-gradient(#cdd2bf 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-right: 1px solid #d8dccb;
+}
+.engine-visual-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 12px;
+  color: #5b6b54;
+  font-weight: 700;
+}
+.engine-visual-heading span:first-child {
+  letter-spacing: 0.08em;
+}
+.engine-cutaway {
+  display: block;
+  width: 100%;
+  height: 420px;
+  margin: 12px auto;
+}
+.engine-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  font-size: 14px;
+}
+.engine-legend span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.engine-legend i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #0002;
+  border-radius: 3px;
+}
+.engine-explanation {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.engine-phase-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #66735d;
+  font-size: 13px;
+}
+.engine-phase-heading span:first-child {
+  font-weight: 700;
+}
+.engine-explanation h3 {
+  font-size: 32px;
+  margin: 17px 0 12px;
+}
+.engine-explanation > p {
+  min-height: 84px;
+  line-height: 1.75;
+}
+.engine-observe {
+  border-left: 3px solid #c8a56c;
+  padding: 9px 12px;
+  margin-top: 17px;
+  background: #f2edda;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.engine-status {
+  margin: 18px 0;
+  display: grid;
+  gap: 10px;
+}
+.engine-status > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.engine-status dt {
+  font-size: 14px;
+}
+.engine-status dd {
+  margin: 0;
+  background: #e9e7dc;
+  color: #5b6055;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.engine-status dd.is-open {
+  background: #d5e7d6;
+  color: #2e614a;
+}
+.engine-crankcase {
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+.engine-crankcase p {
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.engine-cycle-fact {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 18px;
+  margin-top: auto;
+  border-top: 1px solid #d8dccb;
+}
+.engine-cycle-fact strong {
+  font-size: 29px;
+}
+.engine-cycle-fact span {
+  font-size: 14px;
+  max-width: 210px;
+  line-height: 1.5;
+}
+.engine-controls {
+  border-top: 1px solid #d8dccb;
+  padding: 22px 28px;
+}
+.engine-transport {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.engine-transport button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 10px 14px;
+  border: 1px solid #c4cbb7;
+  border-radius: 8px;
+  background: #f2f0e1;
+  font-size: 15px;
+}
+.engine-transport .engine-play {
+  background: #3e5c47;
+  border-color: #3e5c47;
+  color: #fff8e9;
+  min-width: 100px;
+}
+.engine-transport label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+  font-size: 14px;
+}
+.engine-transport select {
+  padding: 9px;
+  color: #344a3b;
+  background: #fffdf4;
+  border: 1px solid #c4cbb7;
+  border-radius: 7px;
+}
+.engine-scrubber {
+  margin: 23px 0 18px;
+}
+.engine-scrubber label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.engine-scrubber output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.engine-scrubber input {
+  width: 100%;
+  margin: 9px 0 0;
+  height: 24px;
+  accent-color: #3e5c47;
+  cursor: pointer;
+}
+.engine-strokes {
+  display: grid;
+  gap: 9px;
+}
+.engine-strokes-four {
+  grid-template-columns: repeat(4, 1fr);
+}
+.engine-strokes-two {
+  grid-template-columns: repeat(2, 1fr);
+}
+.engine-strokes button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 9px;
+  text-align: left;
+  padding: 13px;
+  background: #f1f0e5;
+  border: 1px solid #d2d5c5;
+  border-radius: 9px;
+}
+.engine-strokes button[aria-pressed='true'] {
+  background: #e0e8d8;
+  border-color: #6e8763;
+  box-shadow: inset 0 0 0 1px #6e8763;
+}
+.engine-strokes button > span {
+  grid-row: span 2;
+  background: #fffbee;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+}
+.engine-strokes strong {
+  font-size: 14px;
+  align-self: center;
+}
+.engine-strokes small {
+  font-size: 13px;
+  color: #6b735e;
+}
+.engine-anatomy {
+  padding: 25px 28px;
+  background: #e9ecdf;
+  border-top: 1px solid #d1d7c4;
+}
+.engine-anatomy h3,
+.engine-compare h3 {
+  font-size: 23px;
+}
+.engine-anatomy p {
+  font-size: 15px;
+}
+.engine-part-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.engine-part-buttons button {
+  padding: 9px 13px;
+  border-radius: 20px;
+  border: 1px solid #c2cbb5;
+  background: #f8f7ec;
+  font-size: 14px;
+}
+.engine-part-buttons button[aria-pressed='true'] {
+  background: #86522f;
+  border-color: #86522f;
+  color: #fff8ec;
+}
+.engine-part-detail {
+  min-height: 54px;
+}
+.engine-compare {
+  padding: 28px;
+}
+.engine-compare > p {
+  margin-top: 10px;
+}
+.engine-table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.engine-compare table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  text-align: left;
+  line-height: 1.6;
+}
+.engine-compare th,
+.engine-compare td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #d8dccb;
+  width: 33.33%;
+}
+.engine-compare thead {
+  background: #eceedd;
+}
+.engine-teacher-prompt {
+  background: #f2e6c9;
+  padding: 17px 20px;
+  border-radius: 11px;
+}
+.engine-teacher-prompt p {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.engine-compare .engine-model-note {
+  color: #616957;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+.engine-sources {
+  font-size: 14px;
+}
+.engine-sources a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .engine-lab-header {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .engine-explanation {
+    padding: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .engine-lab-header {
+    padding: 23px 20px;
+  }
+  .engine-mode {
+    width: 100%;
+  }
+  .engine-mode button {
+    flex: 1;
+  }
+  .engine-workbench {
+    grid-template-columns: 1fr;
+  }
+  .engine-visual {
+    border-right: 0;
+    border-bottom: 1px solid #d8dccb;
+    padding: 18px 15px;
+  }
+  .engine-cutaway {
+    height: 380px;
+  }
+  .engine-explanation {
+    min-height: 380px;
+    padding: 23px 20px;
+  }
+  .engine-explanation > p {
+    min-height: 0;
+  }
+  .engine-controls,
+  .engine-anatomy,
+  .engine-compare {
+    padding: 22px 18px;
+  }
+  .engine-strokes-four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .engine-strokes-two {
+    grid-template-columns: 1fr;
+  }
+  .engine-transport label {
+    margin-left: 0;
+  }
+  .engine-compare th,
+  .engine-compare td {
+    padding: 10px 7px;
+    font-size: 14px;
+  }
+}
+.engine-lab .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -52,11 +52,30 @@ src/
       CarTopic.tsx           # Explorer, part lessons, knowledge checks
       CarScene.tsx           # Three.js lifecycle and accessible controls
       carModel.ts            # Original procedural hatchback geometry
-      parts.ts               # Eight bilingual lessons and hotspot positions
-      PartIllustration.tsx   # Lesson diagrams
+      parts.ts               # Part registry and route helpers
+      PartIllustration.tsx   # Lesson illustration dispatcher
       car.css                # Car-specific responsive styles
       parts.test.ts
+      types.ts               # Shared car-part contracts
+      engine/
+        content.ts           # Bilingual lesson and hotspot position
+        Illustration.tsx     # Lesson hero illustration
+        EngineLab.tsx        # Interactive cycle lesson and playback
+        EngineDiagram.tsx    # Animated SVG cutaway
+        cycleContent.ts      # Bilingual cycle explanations
+        model.ts             # Slider-crank geometry and cycle timing
+        model.test.ts
+        engine.css
+      suspension/            # Each part owns content.ts + Illustration.tsx
+      brakes/
+      transmission/
+      wheels/
+      steering/
+      battery/
+      cooling/
 ```
+
+Each car part owns its content, illustration, and any interactive lesson in its own folder. The car-level registry and page layout remain shared.
 
 Keep topic-specific UI, content, calculations, visuals, styles, and tests inside the topic's folder. Put only reused components and site-wide behavior in shared folders. To add a topic, create its folder, register its metadata in `content.ts`, add its ID to `types.ts`, and connect its artwork and page/experiment in the dispatchers.
 
@@ -72,9 +91,13 @@ Hash routes support direct links, refresh, and browser back/forward on GitHub Pa
 
 The 3D viewer supports drag, pinch/scroll, keyboard-accessible view buttons, and reset. Lesson links remain available when WebGL is unavailable. The car scene is loaded only when opening the garage, renders on changes instead of a continuous loop, and releases GPU resources when leaving it.
 
+The engine lesson adds a lazy-loaded two-stroke / four-stroke cutaway, play/pause, speed control, crank-angle scrubbing, stroke selection, highlighted components, and a bilingual comparison. It starts paused and pauses when the tab is hidden. No animation runs after leaving the page.
+
 ## Teaching models
 
 Projectile motion assumes level ground and no air resistance. Matrices use row-major 2×2 coefficients. The geography grid is schematic; city coordinates are rounded to whole degrees. The original Mini-inspired car depicts a simplified gasoline, front-wheel-drive layout; geometry and component placement are educational approximations, not a service model of a particular vehicle.
+
+The engine cutaway uses fixed-length slider-crank geometry. Four-stroke valve timing is idealized at stroke boundaries. The two-stroke represents a crankcase-scavenged gasoline engine with a reed inlet and piston-controlled transfer/exhaust ports; opening follows piston height, with the higher exhaust port opening first. Reed timing and gas flow are schematic, not a pressure simulation. Ignition occurs at top dead center, and playback speed is not engine RPM. Educational references are linked in the lesson (NASA and Yamaha).
 
 ## Deployment
 
