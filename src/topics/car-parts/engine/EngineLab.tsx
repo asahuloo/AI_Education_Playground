@@ -74,7 +74,7 @@ export default function EngineLab({ language }: { language: Language }) {
             <SlidersHorizontal size={16} />
             {en ? 'THE ENGINE LAB' : '引擎實驗室'}
           </span>
-          <h2 id="engine-lab-title">
+          <h2 id="engine-lab-title" tabIndex={-1}>
             {en
               ? 'Follow the motion. Find the difference.'
               : '跟著活塞動一動，看懂行程的不同。'}

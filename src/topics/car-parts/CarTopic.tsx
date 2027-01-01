@@ -29,6 +29,13 @@ import './car.css';
 
 const CarScene = lazy(() => import('./CarScene'));
 const EngineLab = lazy(() => import('./engine/EngineLab'));
+const DrivetrainLab = lazy(() => import('./engine/DrivetrainLab'));
+
+function focusEngineSection(id: string) {
+  const heading = document.getElementById(id);
+  heading?.focus({ preventScroll: true });
+  heading?.closest('section')?.scrollIntoView({ block: 'start' });
+}
 
 function KnowledgeCheck({
   part,
@@ -118,7 +125,19 @@ function PartLesson({ part, language }: { part: CarPart; language: Language }) {
             </p>
           }
         >
+          <nav
+            className="engine-section-nav"
+            aria-label={en ? 'Engine lesson sections' : '引擎教材章節'}
+          >
+            <button onClick={() => focusEngineSection('engine-lab-title')}>
+              {en ? 'Explore engine strokes' : '探索引擎行程'}
+            </button>
+            <button onClick={() => focusEngineSection('drivetrain-title')}>
+              {en ? 'Follow power to the wheels' : '看動力如何傳到車輪'}
+            </button>
+          </nav>
           <EngineLab language={language} />
+          <DrivetrainLab language={language} />
         </Suspense>
       )}
       <div className="part-lesson-layout">

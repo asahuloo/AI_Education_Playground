@@ -66,6 +66,12 @@ src/
         model.ts             # Slider-crank geometry and cycle timing
         model.test.ts
         engine.css
+        DrivetrainLab.tsx     # Interactive engine-to-wheel power path
+        DriveDiagram.tsx     # Animated component cutaways
+        drivetrain.ts        # Ratios, wheel speeds, shared animation clock
+        drivetrainContent.ts # Bilingual component explanations
+        drivetrain.test.ts
+        drivetrain.css
       suspension/            # Each part owns content.ts + Illustration.tsx
       brakes/
       transmission/
@@ -93,11 +99,15 @@ The 3D viewer supports drag, pinch/scroll, keyboard-accessible view buttons, and
 
 The engine lesson adds a lazy-loaded two-stroke / four-stroke cutaway, play/pause, speed control, crank-angle scrubbing, stroke selection, highlighted components, and a bilingual comparison. It starts paused and pauses when the tab is hidden. No animation runs after leaving the page.
 
+The engine-to-wheel section adds a connected, animated power path with manual / torque-converter automatic modes, clutch engagement, fluid / lock-up / brakes-held states, neutral and three example gears, and straight / left / right turns. Students can inspect six stages and compare shaft RPM and ideal axle torque gain. Engine-section shortcuts make both labs easy to reach. The user-provided Engineering Explained reference is linked at 4:14, the start of its drivetrain segment; its available transcript was used as reference, not its video or audio assets.
+
 ## Teaching models
 
 Projectile motion assumes level ground and no air resistance. Matrices use row-major 2×2 coefficients. The geography grid is schematic; city coordinates are rounded to whole degrees. The original Mini-inspired car depicts a simplified gasoline, front-wheel-drive layout; geometry and component placement are educational approximations, not a service model of a particular vehicle.
 
 The engine cutaway uses fixed-length slider-crank geometry. Four-stroke valve timing is idealized at stroke boundaries. The two-stroke represents a crankcase-scavenged gasoline engine with a reed inlet and piston-controlled transfer/exhaust ports; opening follows piston height, with the higher exhaust port opening first. Reed timing and gas flow are schematic, not a pressure simulation. Ignition occurs at top dead center, and playback speed is not engine RPM. Educational references are linked in the lesson (NASA and Yamaha).
+
+The drivetrain uses a steady-speed, lossless gear model and an ideal open differential: average wheel RPM equals carrier RPM. A 4:1 final drive is combined with example transmission ratios 3.5:1, 2:1, and 1:1. Turns use a ±20% wheel-speed offset. Converter fluid mode uses an illustrative 0.85 speed ratio; converter torque multiplication is not computed. Brakes-held mode represents an in-gear stalled turbine. Disconnected downstream parts are held still for teaching clarity, not a simulation of coasting. All rotations share the same 60× slow-motion clock and keep their angles when ratios change. The unfolded layout is schematic and does not change the garage car's front-wheel-drive configuration.
 
 ## Deployment
 
